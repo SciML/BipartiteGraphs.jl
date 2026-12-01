@@ -387,7 +387,7 @@ function Graphs.add_vertex!(g::BipartiteGraph{T}, type::VertType) where {T}
             push!(badjlist, T[])
             return length(badjlist)
         else
-            badjlist += 1
+            badjlist += one(badjlist)
             g.badjlist = badjlist
             return badjlist
         end

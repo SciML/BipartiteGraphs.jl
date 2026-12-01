@@ -120,6 +120,14 @@ end
     new_dst = add_vertex!(g, DST)
     @test new_dst == 3
     @test ndsts(g) == 3
+
+    # Destination count stored instead of a backward adjacency list
+    for I in (Int32, UInt8)
+        g = BipartiteGraph(Vector{I}[], I(2))
+        new_dst = add_vertex!(g, DST)
+        @test new_dst === I(3)
+        @test ndsts(g) == 3
+    end
 end
 
 @testset "set_neighbors!" begin
