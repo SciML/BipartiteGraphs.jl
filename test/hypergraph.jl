@@ -149,11 +149,6 @@ end
     @test Graphs.is_directed(hg) == false
     @test Graphs.is_directed(typeof(hg)) == false
 
-    # Test has_contiguous_vertices (if defined in Graphs)
-    if isdefined(Graphs, :has_contiguous_vertices)
-        @test Graphs.has_contiguous_vertices(typeof(hg)) == false
-    end
-
     # Test length error
     @test_throws ErrorException length(hg)
 end

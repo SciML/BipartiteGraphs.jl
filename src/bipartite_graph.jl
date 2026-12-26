@@ -214,9 +214,6 @@ function Base.empty!(g::BipartiteGraph)
 end
 Base.length(::BipartiteGraph) = error("length is not well defined! Use `ne` or `nv`.")
 
-if isdefined(Graphs, :has_contiguous_vertices)
-    Graphs.has_contiguous_vertices(::Type{<:BipartiteGraph}) = false
-end
 Graphs.is_directed(::Type{<:BipartiteGraph}) = false
 
 """
