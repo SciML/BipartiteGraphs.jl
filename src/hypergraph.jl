@@ -96,10 +96,6 @@ end
 
 Base.eltype(::Type{<:HyperGraph{V}}) where {V} = V
 
-if isdefined(Graphs, :has_contiguous_vertices)
-    Graphs.has_contiguous_vertices(::Type{<:HyperGraph}) = false
-end
-
 """
     $TYPEDSIGNATURES
 
